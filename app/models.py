@@ -70,6 +70,12 @@ class ZendeskTicketEvent(BaseModel):
         return None if v in ("", "-") else v
 
 
+class ToolCall(BaseModel):
+    tool_name: str
+    arguments: dict[str, Any] = Field(default_factory=dict)
+    result: Any = None
+
+
 class Classification(BaseModel):
     category: Category
     urgency: Urgency
@@ -77,7 +83,12 @@ class Classification(BaseModel):
     summary: str = Field(max_length=300)
     reasoning: str = Field(max_length=600)
     confidence: float = Field(ge=0, le=1)
-    source: Literal["claude", "heuristic", "heuristic_fallback"] = "claude"
+    source: Literal["claude", "heuristic", "heuristic_fallback", "knn", "claude_rag_tools"] = "claude"
+    # only filled in by the agent classifier
+    used_context: list[str] = Field(default_factory=list)
+    tool_calls: list[ToolCall] = Field(default_factory=list)
+    input_tokens: int = 0
+    output_tokens: int = 0
 
 
 class TriageRecord(BaseModel):

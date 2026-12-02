@@ -1,0 +1,3 @@
+# The MiniLM embedding model. Kept separate because it pulls in PyTorch (large).
+# Without it the app falls back to a simple hash embedder.
+sentence-transformers>=3,<7

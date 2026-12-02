@@ -5,11 +5,11 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
-from collections import deque
 from typing import Protocol
 
 from app.classifier import Classifier, HeuristicClassifier
 from app.models import Classification, TriageRecord, Urgency, ZendeskTicketEvent
+from app.store import TriageStore
 
 log = logging.getLogger(__name__)
 
@@ -20,37 +20,6 @@ class TicketUpdater(Protocol):
 
 class Notifier(Protocol):
     async def notify(self, ticket: ZendeskTicketEvent, c: Classification) -> None: ...
-
-
-class TriageStore:
-    """In-memory ring buffer of recent triage results (powers the dashboard)."""
-
-    def __init__(self, maxlen: int = 200):
-        self._items: deque[TriageRecord] = deque(maxlen=maxlen)
-        self.total = 0
-
-    def add(self, record: TriageRecord) -> None:
-        self._items.appendleft(record)
-        self.total += 1
-
-    def recent(self, limit: int = 50) -> list[TriageRecord]:
-        return list(self._items)[:limit]
-
-    def stats(self) -> dict:
-        items = list(self._items)
-        by_urgency = {u.value: 0 for u in Urgency}
-        by_category: dict[str, int] = {}
-        for r in items:
-            by_urgency[r.classification.urgency.value] += 1
-            cat = r.classification.category.value
-            by_category[cat] = by_category.get(cat, 0) + 1
-        return {
-            "total": self.total,
-            "alerted": sum(r.slack_alerted for r in items),
-            "by_urgency": by_urgency,
-            "by_category": dict(sorted(by_category.items(), key=lambda kv: -kv[1])),
-            "avg_latency_ms": round(sum(r.latency_ms for r in items) / len(items)) if items else 0,
-        }
 
 
 class TriageService:
