@@ -121,3 +121,31 @@ async def test_duplicate_delivery_is_claimed_once():
     service = TriageService(FakeClassifier())
     assert service.claim(1) is True
     assert service.claim(1) is False
+
+
+def test_knn_mode_works_with_no_keys():
+    settings = Settings(_env_file=None, triage_mode="knn", embedder="hash")
+    with TestClient(create_app(settings)) as client:
+        assert client.get("/health").json()["classifier"] == "KnnClassifier"
+        record = client.post("/api/demo").json()
+        assert record["classification"]["source"] == "knn"
+
+
+def test_webhook_goes_to_sqs_when_queue_configured(monkeypatch):
+    sent = []
+
+    class FakeSqs:
+        def send_message(self, **kwargs):
+            sent.append(kwargs)
+
+    import boto3
+
+    monkeypatch.setattr(boto3, "client", lambda name: FakeSqs())
+    settings = Settings(_env_file=None, sqs_queue_url="https://sqs.example/queue")
+    service = TriageService(FakeClassifier())
+    with TestClient(create_app(settings, service)) as client:
+        res = client.post("/webhooks/zendesk", json=PAYLOAD)
+    assert res.status_code == 202
+    assert res.json()["status"] == "queued"
+    assert json.loads(sent[0]["MessageBody"])["ticket_id"] == 555
+    assert service.store.total == 0

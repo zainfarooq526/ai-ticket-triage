@@ -183,3 +183,41 @@ class HeuristicClassifier:
             confidence=0.55 if hits else 0.3,
             source=self.source,  # type: ignore[arg-type]
         )
+
+
+# --- Nearest-neighbour classifier -------------------------------------------------------
+
+
+class KnnClassifier:
+    """Votes using the labels of the most similar past tickets. No LLM, no API key."""
+
+    def __init__(self, store, k: int = 5):
+        self.store = store
+        self.k = k
+        self.heuristic = HeuristicClassifier()
+
+    async def classify(self, ticket: ZendeskTicketEvent) -> Classification:
+        base = await self.heuristic.classify(ticket)
+        neighbours = self.store.search_similar(f"{ticket.subject}\n{ticket.description}", k=self.k)
+        if not neighbours:
+            return base
+
+        def vote(field: str) -> tuple[str, float]:
+            # weight each neighbour by its similarity so one close match beats two far ones
+            scores: dict[str, float] = {}
+            for n in neighbours:
+                scores[n[field]] = scores.get(n[field], 0) + max(n["similarity"], 0)
+            winner = max(scores, key=scores.get)
+            return winner, scores[winner] / (sum(scores.values()) or 1)
+
+        category, share = vote("final_category")
+        urgency, _ = vote("final_urgency")
+        return Classification(
+            category=Category(category),
+            urgency=Urgency(urgency),
+            sentiment=base.sentiment,
+            summary=base.summary,
+            reasoning=_clip(f"Closest past ticket: {neighbours[0]['subject']} ({neighbours[0]['similarity']})", 600),
+            confidence=round(share, 2),
+            source="knn",
+        )

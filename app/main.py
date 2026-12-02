@@ -13,26 +13,65 @@ from fastapi.responses import FileResponse
 from pydantic import ValidationError
 
 from app import __version__
-from app.classifier import ClaudeClassifier, HeuristicClassifier
+from app.agent import AgentClassifier
+from app.classifier import ClaudeClassifier, HeuristicClassifier, KnnClassifier
 from app.config import Settings, get_settings
+from app.db import make_engine, run_migrations
+from app.embeddings import get_embedder
 from app.models import ZendeskTicketEvent
 from app.samples import SAMPLE_TICKETS
 from app.slack import SlackNotifier
+from app.store import PgTriageStore, TriageStore
 from app.triage import TriageService
 from app.zendesk import TRIAGED_TAG, ZendeskClient, verify_signature
 
 log = logging.getLogger("triage")
 STATIC_DIR = Path(__file__).parent / "static"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def build_store(settings: Settings, needs_search: bool):
+    embedder = get_embedder(settings.embedder) if (needs_search or settings.database_url) else None
+    if settings.database_url:
+        engine = make_engine(settings.database_url)
+        run_migrations(settings.database_url)
+        return PgTriageStore(engine, embedder)
+
+    # in-memory mode: load the bundled sample history so search has something to find
+    store = TriageStore(embedder=embedder)
+    if (DATA_DIR / "customers.json").exists():
+        store.add_customers(json.loads((DATA_DIR / "customers.json").read_text()))
+    if needs_search and (DATA_DIR / "index.jsonl").exists():
+        store.index_tickets(load_jsonl(DATA_DIR / "index.jsonl"))
+    return store
 
 
 def build_service(settings: Settings) -> TriageService:
-    if settings.anthropic_api_key:
-        classifier = ClaudeClassifier(
+    mode = settings.triage_mode
+    if mode == "auto":
+        mode = "agent" if settings.anthropic_api_key else "heuristic"
+    if mode in ("claude", "agent") and not settings.anthropic_api_key:
+        log.warning("ANTHROPIC_API_KEY not set: using the offline heuristic classifier")
+        mode = "heuristic"
+
+    store = build_store(settings, needs_search=mode in ("knn", "agent"))
+
+    if mode == "heuristic":
+        classifier = HeuristicClassifier()
+    elif mode == "knn":
+        classifier = KnnClassifier(store)
+    else:
+        single_call = ClaudeClassifier(
             settings.anthropic_api_key, settings.anthropic_model, settings.classifier_timeout_seconds
         )
-    else:
-        log.warning("ANTHROPIC_API_KEY not set: using the offline heuristic classifier")
-        classifier = HeuristicClassifier()
+        if mode == "claude":
+            classifier = single_call
+        else:
+            classifier = AgentClassifier(single_call.client, settings.anthropic_model, store, fallback=single_call)
 
     zendesk = None
     if settings.zendesk_enabled:
@@ -44,7 +83,9 @@ def build_service(settings: Settings) -> TriageService:
     if slack is None:
         log.warning("SLACK_WEBHOOK_URL not set: urgent tickets will not be posted to Slack")
 
-    return TriageService(classifier, zendesk=zendesk, slack=slack, alert_min_urgency=settings.slack_alert_min_urgency)
+    return TriageService(
+        classifier, zendesk=zendesk, slack=slack, store=store, alert_min_urgency=settings.slack_alert_min_urgency
+    )
 
 
 def create_app(settings: Settings | None = None, service: TriageService | None = None) -> FastAPI:
@@ -98,6 +139,13 @@ def create_app(settings: Settings | None = None, service: TriageService | None =
 
         if TRIAGED_TAG in ticket.tags:
             return {"status": "skipped", "reason": "already triaged", "ticket_id": ticket.ticket_id}
+
+        if settings.sqs_queue_url:
+            # on AWS the worker Lambda does the slow part, and SQS retries it if it fails
+            import boto3
+
+            boto3.client("sqs").send_message(QueueUrl=settings.sqs_queue_url, MessageBody=ticket.model_dump_json())
+            return {"status": "queued", "ticket_id": ticket.ticket_id}
 
         service = svc(request)
         if not service.claim(ticket.ticket_id):

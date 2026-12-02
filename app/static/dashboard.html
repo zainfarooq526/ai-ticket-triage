@@ -57,6 +57,7 @@
   .actions { text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
   .actions div { margin-bottom: 2px; }
   .yes { color: var(--ok); font-weight: 600; }
+  .tools { color: var(--muted); font-size: 12px; margin-top: 6px; }
   .err { color: var(--urgent); font-size: 12px; margin-top: 6px; }
   .empty { text-align: center; color: var(--muted); padding: 48px 16px; }
   h2 { font-size: 15px; margin: 0 0 12px; }
@@ -93,6 +94,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CLASSIFIERS = { AgentClassifier: "Claude agent + search", ClaudeClassifier: "Claude classifier", KnnClassifier: "Similar-ticket search", HeuristicClassifier: "Offline classifier" };
 const COLORS = { urgent: "var(--urgent)", high: "var(--high)", normal: "var(--normal)", low: "var(--low)" };
 
 function timeAgo(iso) {
@@ -101,6 +103,19 @@ function timeAgo(iso) {
   if (s < 3600) return Math.floor(s / 60) + "m ago";
   if (s < 86400) return Math.floor(s / 3600) + "h ago";
   return new Date(iso).toLocaleDateString();
+}
+
+function toolLine(tc) {
+  let text = tc.tool_name;
+  if (tc.tool_name === "lookup_customer") {
+    text = tc.result === "not_found" ? "Looked up the customer: not found"
+      : `Looked up the customer: ${tc.result.plan}, ${tc.result.sla_hours} h SLA${tc.result.is_vip ? ", VIP" : ""}`;
+  } else if (tc.tool_name === "search_similar_tickets") {
+    const hits = Array.isArray(tc.result) ? tc.result : [];
+    text = `Searched past tickets for "${tc.arguments.query}": ` +
+      (hits.map((h) => `${h.final_category} (${h.similarity})`).join(", ") || "nothing found");
+  }
+  return `<div>→ ${esc(text)}</div>`;
 }
 
 function renderTicket(r) {
@@ -117,6 +132,7 @@ function renderTicket(r) {
         <span class="chip">${Math.round(c.confidence * 100)}% · ${esc(c.source)}</span>
         ${t.requester_name ? `<span class="chip">${esc(t.requester_name)}</span>` : ""}
       </div>
+      ${c.tool_calls.length ? `<div class="tools">${c.tool_calls.map(toolLine).join("")}</div>` : ""}
       ${r.errors.length ? `<div class="err">${r.errors.map(esc).join("<br>")}</div>` : ""}
     </div>
     <div class="actions">
@@ -143,7 +159,7 @@ async function refresh() {
 async function loadHealth() {
   const h = await (await fetch("/health")).json();
   const items = [
-    [h.classifier === "ClaudeClassifier" ? "Claude classifier" : "Offline classifier", h.classifier === "ClaudeClassifier"],
+    [CLASSIFIERS[h.classifier] || h.classifier, h.classifier !== "HeuristicClassifier"],
     ["Zendesk", h.zendesk], ["Slack", h.slack], ["Signature check", h.signature_verification],
   ];
   $("integrations").innerHTML = items.map(([n, on]) => `<span class="pill ${on ? "on" : "off"}">${n}</span>`).join("");

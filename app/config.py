@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -27,6 +28,15 @@ class Settings(BaseSettings):
     # Slack
     slack_webhook_url: str | None = None
     slack_alert_min_urgency: Urgency = Urgency.HIGH
+
+    # Storage and search. No DATABASE_URL means everything is kept in memory.
+    database_url: str | None = None
+    # auto = agent when there is an API key, heuristic otherwise
+    triage_mode: Literal["auto", "heuristic", "knn", "claude", "agent"] = "auto"
+    embedder: Literal["minilm", "hash"] = "minilm"
+
+    # AWS: when set, the webhook puts tickets on this queue instead of processing in-process
+    sqs_queue_url: str | None = None
 
     # App
     demo_mode: bool = True
