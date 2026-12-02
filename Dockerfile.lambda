@@ -1,0 +1,15 @@
+# Image used by both Lambda functions (the handler is set per function in template.yaml)
+FROM public.ecr.aws/lambda/python:3.12
+
+ENV HF_HOME=/opt/hf
+COPY requirements.txt requirements-ml.txt ./
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir -r requirements.txt -r requirements-ml.txt
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
+
+COPY alembic.ini ${LAMBDA_TASK_ROOT}/
+COPY migrations ${LAMBDA_TASK_ROOT}/migrations
+COPY data ${LAMBDA_TASK_ROOT}/data
+COPY app ${LAMBDA_TASK_ROOT}/app
+
+CMD ["app.aws.api_handler"]
