@@ -1,0 +1,352 @@
+[
+ {
+  "email": "ana0@northwind.example",
+  "company": "Northwind",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "hiro1@bluepeak.example",
+  "company": "Bluepeak",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "omar2@harborlabs.example",
+  "company": "Harbor Labs",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": true
+ },
+ {
+  "email": "ben3@finchco.example",
+  "company": "Finch & Co",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "ines4@redwoodhealth.example",
+  "company": "Redwood Health",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "paula5@solstice.example",
+  "company": "Solstice",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": true
+ },
+ {
+  "email": "chloe6@kiteanalytics.example",
+  "company": "Kite Analytics",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "jon7@marble.example",
+  "company": "Marble",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "quinn8@tandemfreight.example",
+  "company": "Tandem Freight",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "dev9@olivestreet.example",
+  "company": "Olive Street",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "kemi10@quartzbank.example",
+  "company": "Quartz Bank",
+  "plan": "enterprise",
+  "sla_hours": 4,
+  "is_vip": true
+ },
+ {
+  "email": "ravi11@pineconebakery.example",
+  "company": "Pinecone Bakery",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "elena12@driftwoodstudio.example",
+  "company": "Driftwood Studio",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "luis13@lumenschools.example",
+  "company": "Lumen Schools",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "sara14@graniteworks.example",
+  "company": "Granite Works",
+  "plan": "enterprise",
+  "sla_hours": 4,
+  "is_vip": true
+ },
+ {
+  "email": "farid15@papaya.example",
+  "company": "Papaya",
+  "plan": "enterprise",
+  "sla_hours": 4,
+  "is_vip": false
+ },
+ {
+  "email": "maya16@ironbridge.example",
+  "company": "Ironbridge",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "tomas17@sablesystems.example",
+  "company": "Sable Systems",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "grace18@cobaltretail.example",
+  "company": "Cobalt Retail",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "noor19@meadow.example",
+  "company": "Meadow",
+  "plan": "enterprise",
+  "sla_hours": 4,
+  "is_vip": false
+ },
+ {
+  "email": "ana20@northwind.example",
+  "company": "Northwind",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "hiro21@bluepeak.example",
+  "company": "Bluepeak",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "omar22@harborlabs.example",
+  "company": "Harbor Labs",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": true
+ },
+ {
+  "email": "ben23@finchco.example",
+  "company": "Finch & Co",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "ines24@redwoodhealth.example",
+  "company": "Redwood Health",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "paula25@solstice.example",
+  "company": "Solstice",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "chloe26@kiteanalytics.example",
+  "company": "Kite Analytics",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "jon27@marble.example",
+  "company": "Marble",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "quinn28@tandemfreight.example",
+  "company": "Tandem Freight",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "dev29@olivestreet.example",
+  "company": "Olive Street",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "kemi30@quartzbank.example",
+  "company": "Quartz Bank",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "ravi31@pineconebakery.example",
+  "company": "Pinecone Bakery",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "elena32@driftwoodstudio.example",
+  "company": "Driftwood Studio",
+  "plan": "enterprise",
+  "sla_hours": 4,
+  "is_vip": false
+ },
+ {
+  "email": "luis33@lumenschools.example",
+  "company": "Lumen Schools",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "sara34@graniteworks.example",
+  "company": "Granite Works",
+  "plan": "enterprise",
+  "sla_hours": 4,
+  "is_vip": true
+ },
+ {
+  "email": "farid35@papaya.example",
+  "company": "Papaya",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "maya36@ironbridge.example",
+  "company": "Ironbridge",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "tomas37@sablesystems.example",
+  "company": "Sable Systems",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "grace38@cobaltretail.example",
+  "company": "Cobalt Retail",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "noor39@meadow.example",
+  "company": "Meadow",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "ana40@northwind.example",
+  "company": "Northwind",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "hiro41@bluepeak.example",
+  "company": "Bluepeak",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "omar42@harborlabs.example",
+  "company": "Harbor Labs",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "ben43@finchco.example",
+  "company": "Finch & Co",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "ines44@redwoodhealth.example",
+  "company": "Redwood Health",
+  "plan": "enterprise",
+  "sla_hours": 4,
+  "is_vip": false
+ },
+ {
+  "email": "paula45@solstice.example",
+  "company": "Solstice",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ },
+ {
+  "email": "chloe46@kiteanalytics.example",
+  "company": "Kite Analytics",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": true
+ },
+ {
+  "email": "jon47@marble.example",
+  "company": "Marble",
+  "plan": "pro",
+  "sla_hours": 24,
+  "is_vip": false
+ },
+ {
+  "email": "quinn48@tandemfreight.example",
+  "company": "Tandem Freight",
+  "plan": "enterprise",
+  "sla_hours": 4,
+  "is_vip": false
+ },
+ {
+  "email": "dev49@olivestreet.example",
+  "company": "Olive Street",
+  "plan": "free",
+  "sla_hours": 72,
+  "is_vip": false
+ }
+]
