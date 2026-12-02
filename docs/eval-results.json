@@ -1,0 +1,238 @@
+{
+ "heuristic": {
+  "mode": "heuristic",
+  "model": null,
+  "embedder": null,
+  "tickets": 105,
+  "category_accuracy": 0.5714285714285714,
+  "urgency_accuracy": 0.5428571428571428,
+  "urgency_within_one": 0.8857142857142857,
+  "urgent_recall": 0.2,
+  "urgent_tickets": 15,
+  "latency_median_ms": 0.24037499679252505,
+  "latency_p95_ms": 0.5396249471232295,
+  "avg_tokens": 0.0,
+  "cost_per_1000": 0.0,
+  "confusion": {
+   "outage": {
+    "outage": 3,
+    "bug": 3,
+    "billing": 0,
+    "account_access": 0,
+    "feature_request": 0,
+    "how_to": 0,
+    "other": 9
+   },
+   "bug": {
+    "outage": 0,
+    "bug": 9,
+    "billing": 0,
+    "account_access": 0,
+    "feature_request": 0,
+    "how_to": 0,
+    "other": 6
+   },
+   "billing": {
+    "outage": 0,
+    "bug": 0,
+    "billing": 15,
+    "account_access": 0,
+    "feature_request": 0,
+    "how_to": 0,
+    "other": 0
+   },
+   "account_access": {
+    "outage": 0,
+    "bug": 0,
+    "billing": 0,
+    "account_access": 6,
+    "feature_request": 0,
+    "how_to": 0,
+    "other": 9
+   },
+   "feature_request": {
+    "outage": 3,
+    "bug": 0,
+    "billing": 0,
+    "account_access": 0,
+    "feature_request": 9,
+    "how_to": 0,
+    "other": 3
+   },
+   "how_to": {
+    "outage": 0,
+    "bug": 3,
+    "billing": 0,
+    "account_access": 3,
+    "feature_request": 0,
+    "how_to": 9,
+    "other": 0
+   },
+   "other": {
+    "outage": 0,
+    "bug": 0,
+    "billing": 3,
+    "account_access": 0,
+    "feature_request": 3,
+    "how_to": 0,
+    "other": 9
+   }
+  },
+  "misses": [
+   {
+    "subject": "Deploys failing across all projects",
+    "gold_category": "outage",
+    "category": "bug",
+    "gold_urgency": "urgent",
+    "urgency": "high"
+   },
+   {
+    "subject": "Quick question about availability",
+    "gold_category": "outage",
+    "category": "other",
+    "gold_urgency": "urgent",
+    "urgency": "normal"
+   },
+   {
+    "subject": "Service unavailable in eu-west",
+    "gold_category": "outage",
+    "category": "other",
+    "gold_urgency": "urgent",
+    "urgency": "normal"
+   },
+   {
+    "subject": "Everything timing out",
+    "gold_category": "outage",
+    "category": "other",
+    "gold_urgency": "urgent",
+    "urgency": "high"
+   },
+   {
+    "subject": "Timezone is off by one hour",
+    "gold_category": "bug",
+    "category": "other",
+    "gold_urgency": "normal",
+    "urgency": "normal"
+   }
+  ],
+  "miss_count": 66
+ },
+ "knn": {
+  "mode": "knn",
+  "model": null,
+  "embedder": "minilm",
+  "tickets": 105,
+  "category_accuracy": 0.5619047619047619,
+  "urgency_accuracy": 0.6476190476190476,
+  "urgency_within_one": 0.7904761904761904,
+  "urgent_recall": 0.8,
+  "urgent_tickets": 15,
+  "latency_median_ms": 9.248583985026926,
+  "latency_p95_ms": 15.566207992378622,
+  "avg_tokens": 0.0,
+  "cost_per_1000": 0.0,
+  "confusion": {
+   "outage": {
+    "outage": 12,
+    "bug": 0,
+    "billing": 0,
+    "account_access": 0,
+    "feature_request": 0,
+    "how_to": 3,
+    "other": 0
+   },
+   "bug": {
+    "outage": 5,
+    "bug": 4,
+    "billing": 0,
+    "account_access": 0,
+    "feature_request": 0,
+    "how_to": 6,
+    "other": 0
+   },
+   "billing": {
+    "outage": 0,
+    "bug": 0,
+    "billing": 11,
+    "account_access": 3,
+    "feature_request": 0,
+    "how_to": 0,
+    "other": 1
+   },
+   "account_access": {
+    "outage": 3,
+    "bug": 0,
+    "billing": 0,
+    "account_access": 9,
+    "feature_request": 0,
+    "how_to": 3,
+    "other": 0
+   },
+   "feature_request": {
+    "outage": 3,
+    "bug": 0,
+    "billing": 0,
+    "account_access": 0,
+    "feature_request": 10,
+    "how_to": 2,
+    "other": 0
+   },
+   "how_to": {
+    "outage": 3,
+    "bug": 0,
+    "billing": 3,
+    "account_access": 0,
+    "feature_request": 4,
+    "how_to": 5,
+    "other": 0
+   },
+   "other": {
+    "outage": 0,
+    "bug": 0,
+    "billing": 3,
+    "account_access": 0,
+    "feature_request": 4,
+    "how_to": 0,
+    "other": 8
+   }
+  },
+  "misses": [
+   {
+    "subject": "Deploys failing across all projects",
+    "gold_category": "outage",
+    "category": "how_to",
+    "gold_urgency": "urgent",
+    "urgency": "normal"
+   },
+   {
+    "subject": "Timezone is off by one hour",
+    "gold_category": "bug",
+    "category": "outage",
+    "gold_urgency": "normal",
+    "urgency": "urgent"
+   },
+   {
+    "subject": "Page crashes when filtering",
+    "gold_category": "bug",
+    "category": "outage",
+    "gold_urgency": "normal",
+    "urgency": "urgent"
+   },
+   {
+    "subject": "Notifications sent to wrong channel",
+    "gold_category": "bug",
+    "category": "how_to",
+    "gold_urgency": "normal",
+    "urgency": "low"
+   },
+   {
+    "subject": "Import silently drops rows",
+    "gold_category": "bug",
+    "category": "how_to",
+    "gold_urgency": "high",
+    "urgency": "low"
+   }
+  ],
+  "miss_count": 52
+ }
+}
